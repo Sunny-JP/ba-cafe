@@ -4,6 +4,28 @@ import React from 'react';
 import { UPDATE_LOGS } from '@/lib/updateLogs';
 
 export const OVERLAY_CONTENTS: Record<string, { title: string; body: React.ReactNode }> = {
+  migration: {
+    title: "新版への移行",
+    body: (
+      <div className="space-y-4 font-normal">
+        <p>
+          Cafe Timer は <strong>2026年12月27日</strong> をもってサービスを終了し、新バージョン「Cafe Timer 2」へ移行します。
+          終了後は、旧版へのアクセスもデータの書き出しもできなくなります。
+        </p>
+        <p>
+          これまでのタップ履歴・絆ランク記録・招待券の時刻は、エクスポートとインポートで引き継げます。
+          新版はGoogleアカウントでログインし、データはご自身のGoogle Driveに保存されます。
+          専用の移行ガイドページから手順をご確認ください。
+        </p>
+        <a
+          href="/migrate"
+          className="block w-full py-3 rounded-xl font-bold text-center bg-(--primary) text-(--primary-foreground) shadow-sm hover:brightness-105"
+        >
+          移行ガイドを開く
+        </a>
+      </div>
+    ),
+  },
   about: {
     title: "About",
     body: (
@@ -126,7 +148,7 @@ export const OVERLAY_CONTENTS: Record<string, { title: string; body: React.React
           <h3 className="font-bold text-(--foreground)">
             Q: Tap履歴のエクスポートはできますか？</h3>
           <p className="font-normal text-(--secondary-foreground) text-sm">
-            A: テキストデータなどによるエクスポートは、今のところは対応していません。SNSなどへの共有は、月ごとの画像エクスポート機能をご使用ください。</p>
+            A: 新版への移行用に、設定の「データエクスポート」からJSONファイルを書き出せます（サービス終了日まで）。SNSなどへの共有は、月ごとの画像エクスポート機能をご使用ください。</p>
         </div>
 
         <div className="flex flex-col gap-1">

@@ -11,6 +11,7 @@ import BondDashboard from "@/components/BondDashboard";
 import Settings from "@/components/Settings";
 import SidePanel from "@/components/SidePanel";
 import NewFeatureDialog from "@/components/NewFeatureDialog";
+import MigrationBanner from "@/components/MigrationBanner";
 import { CALENDAR_LIMITS } from "@/lib/timeUtils";
 import { OVERLAY_CONTENTS } from "@/components/pages";
 
@@ -257,6 +258,9 @@ export default function Home() {
         <div className="timer-card text-center p-8 rounded-2xl shadow-lg max-w-sm w-full border border-muted">
           <h2 className="text-2xl font-bold mb-2">Welcome!</h2>
           <p className="mb-8 text-muted-foreground text-sm">利用するにはログインしてください</p>
+          <a href="/migrate" className="block mb-6 rounded-xl bg-amber-600 text-white text-sm font-bold p-3">
+            旧版は2026年12月27日で終了します。<br />新版への移行はこちら →
+          </a>
           <button 
             onClick={() => supabase.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: window.location.origin } })}
             className="w-full py-4 rounded-xl text-lg font-bold bg-[#5865F2] text-white shadow-md transition-all active:scale-95"
@@ -275,10 +279,11 @@ export default function Home() {
       <OneSignalInit />
       <Header isLoggedIn={!!session} onMenuClick={() => setIsSidePanelOpen(true)} />
       <NewFeatureDialog />
-      
+      <MigrationBanner />
+
       {overlayKey && <Overlay contentKey={overlayKey} onClose={() => setOverlayKey(null)} />}
 
-      <main className="flex-1 flex flex-col pt-16 pb-16">
+      <main className="flex-1 flex flex-col pt-16 pb-24">
         
         {/* スマホ表示 (幅1000px未満) */}
         <div className="min-[1000px]:hidden flex-1 overflow-y-auto">

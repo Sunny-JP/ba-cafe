@@ -2,9 +2,15 @@ interface UpdateLog {
   date: string;
   content: string;
   comment?: string;
+  link?: { label: string; href: string };
 }
 
 export const UPDATE_LOGS: UpdateLog[] = [
+  {
+    date: '2026-11-27',
+    content: '【重要】2027年1月31日で「Cafe Timer」はサービスを終了します。新版「Cafe Timer 2」へ移行してください。',
+    comment: '新版はGoogleアカウントでログインし、データはご自身のGoogle Driveに保存されます。これまでの全てのタップ・絆の記録は、設定の「データエクスポート」で書き出し、新版に引き継げます。1月31日以降は旧版にアクセスできず、データも取り出せなくなりますので、お早めに移行してください。'
+  },
   { 
     date: '2026-10-29', 
     content: '新規追加: ツムギ，ラナ，アズサ（レーシング），ヒフミ（レーシング）' 
